@@ -53,7 +53,7 @@ The screen shows HP, armour and mana bars with icons, and your two weapon slots 
 | Frost Cannon | 6 | Slow, large, heavy damage |
 
 ### Enemies
-
+|---|---|
 Each fight room has 1-3 undead knights, 1-3 skeleton archers and 1-2 sorcerers. Rooms in rounds 1-2, 2-2 and 3-2 also have one death knight.
 
 | Enemy | Behaviour |
@@ -68,7 +68,7 @@ Each fight room has 1-3 undead knights, 1-3 skeleton archers and 1-2 sorcerers. 
 A yellow **!** appears above a boss before its special attack.
 
 | Round | Boss | Attacks |
-
+|---|---|
 | 1-3 | Bone Champion | Melee only. Marks a path, then lunges until it hits a wall or pillar, for 2 damage. Every 4th attack summons 3-5 undead knights (at most 10 mobs in the room) |
 | 2-3 | Grave Marksman | Fires a rapid stream of arrows. Special: three volleys in a row (spread, wide fan, tight). Aim lines follow you, lock in red, then fire giant arrows (2 damage) |
 | 3-3 | Arch Sorcerer | Alternates a ring of bullets and an aimed burst. Special: summons three homing OR-gate shaped bolts |
