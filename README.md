@@ -96,3 +96,6 @@ White is your room, yellow the chest, red the portal or boss, blue a visited roo
 - **Collision:** bullets and enemies use circle distance checks. Walls clamp positions. Pillars and crates use square overlap checks, and enemies slide around them. Seven room layouts are mirrored from quarter templates.
 - **States:** title, playing, paused, game over and victory.
 
+## Known limitations
+
+No saved high score or touch controls. Enemies have no full pathfinding.

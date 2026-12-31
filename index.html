@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dungeon Diver</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-content: center; justify-items: center;
+           background: #0b0a12; color: #f1ecff; font: 16px system-ui, sans-serif; }
+    #wrap { width: min(96vw, 800px, 120vh); }
+    [hidden] { display: none !important; }
+    #hud { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 8px 2px; }
+    .stat { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+    .bar { position: relative; width: 130px; height: 18px; background: #241f33; border: 2px solid #4a4266; }
+    .bar i { display: block; height: 100%; }
+    .bar span { position: absolute; inset: 0; text-align: center; font-size: 12px; line-height: 18px; text-shadow: 0 1px 2px #000; }
+    #hp i { background: #d9334c; } #armour i { background: #8c99ad; } #mana i { background: #2f7fe0; }
+    .stat svg { width: 22px; height: 22px; }
+    .panel { background: rgba(11, 10, 18, .85); border-radius: 10px; padding: 16px 24px !important; }
+    #info { flex-basis: 100%; font-size: 14px; }
+    #menu { position: absolute; inset: 0; display: flex; overflow: auto; background: rgba(11, 10, 18, .55); }
+    .panel { margin: auto; text-align: center; min-width: 260px; padding: 8px; }
+    h1 { margin: 0 0 4px; font-size: 40px; color: #ffd94d; letter-spacing: 2px; }
+    button { display: block; width: 220px; margin: 10px auto; padding: 10px; font: inherit; font-weight: 600; cursor: pointer;
+             color: #f1ecff; background: #45395c; border: 2px solid #8a7ab0; border-radius: 6px; }
+    button:hover, button:focus-visible { background: #6a5890; }
+    label { display: block; margin: 12px 0; text-align: left; }
+    input[type=range] { display: block; width: 260px; margin-top: 4px; }
+    #stage { position: relative; }
+    canvas { display: block; width: 100%; aspect-ratio: 4 / 3; cursor: crosshair; }
+    #msg { position: absolute; left: 0; right: 0; top: 36%; text-align: center; font-size: 20px;
+           white-space: pre-line; pointer-events: none; text-shadow: 0 2px 4px #000; }
+    p { opacity: .65; font-size: 14px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div id="wrap">
+    <div id="hud" hidden>
+      <div class="stat"><svg viewBox="0 0 16 16" role="img" aria-label="HP"><path fill="#ff4d66" d="M8 14 2 8C0 6 0 2 4 2c2 0 3 1 4 3 1-2 2-3 4-3 4 0 4 4 2 6z"/></svg><div class="bar" id="hp"><i></i><span></span></div></div>
+      <div class="stat"><svg viewBox="0 0 16 16" role="img" aria-label="Armour"><path fill="#aab6c9" stroke="#e6ecf5" d="M8 1 14 3v5c0 4-3 6-6 7-3-1-6-3-6-7V3z"/></svg><div class="bar" id="armour"><i></i><span></span></div></div>
+      <div class="stat"><svg viewBox="0 0 16 16" role="img" aria-label="Mana"><path fill="#3d97ff" d="M8 1s5 6 5 9a5 5 0 0 1-10 0c0-3 5-9 5-9z"/></svg><div class="bar" id="mana"><i></i><span></span></div></div>
+      <div id="info"></div>
+    </div>
+    <div id="stage">
+      <canvas id="game" width="800" height="600"></canvas>
+      <div id="msg"></div>
+      <div id="menu">
+        <div class="panel">
+          <h1 id="menuTitle">DUNGEON DIVER</h1>
+          <div id="menuText"></div>
+          <div id="buttons">
+            <button id="play">Start</button>
+            <button id="settingsButton">Settings</button>
+            <button id="toMenu" hidden>Main menu</button>
+          </div>
+          <div id="settings" hidden>
+            <label>Music volume: <span id="musicValue"></span><input type="range" id="musicSlider" min="0" max="100"></label>
+            <label>SFX volume: <span id="sfxValue"></span><input type="range" id="sfxSlider" min="0" max="100"></label>
+            <label>Cursor sensitivity: <span id="sensitivityValue"></span><input type="range" id="sensitivitySlider" min="25" max="300" step="5"></label>
+            <button id="back">Back</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p>WASD / arrows: move · Mouse: aim and shoot · Space: dash · E: swap weapon · P / Esc: pause</p>
+  <script src="game.js"></script>
+</body>
+</html>
